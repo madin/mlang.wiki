@@ -69,21 +69,26 @@ semantic Vector2 Position;
 ```
 
 ```
-semantic Quaternion Rotation;
+semantic float HP;
 
-type Transform = Transform + {
-    Rotation;
+type Stat {
+    HP;
+    int MP;
 }
 
--> Transform 을 쓰는 녀석은 Rotation 이 다 포함됨.
+type Stat = Stat + {
+    int Shield;
+}
+
+-> Stat 을 쓰는 녀석은 Shield 가 다 포함됨.
 ```
 
 ```
-type Transform = Transform - {
-    Position;
+type Stat = Stat - {
+    MP;
 }
 
--> Transform 을 쓰는 녀석에 Position 이 다 빠짐.
+-> Stat 을 쓰는 녀석에 MP 기 다 빠짐.
 ```
 
 * reactive ?
