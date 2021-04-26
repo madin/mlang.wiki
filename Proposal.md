@@ -94,5 +94,7 @@ type Stat = Stat - {
 * reactive ?
 
 ```c
-(model.Position + Vector3(0,1,0)) -> nameTag.Position
+(model.Position + Vector3(0,1,0)) => nameTag.Position /* model.Position 이 바뀌면 nameTag.Position 에 대입?, nameTag.Position 을 얻으면 model.Position + Vector3(0,1,0) 계산? */
+model.TotalHP <= (HP + Shield)  /* TotalHP 를 얻으면 계산함 */
 ```
+
