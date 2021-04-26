@@ -56,6 +56,36 @@ type BaseModel = Transform + Rigidbody;
 -> Transform 의 기능이나 Rigidbody 둘다 사용 가능
 ```
 
+* extension? modify?
+
+main 모듈에서 수정 가능
+```
+// 어딘가에 정의 되어 있는 녀석
+semantic Vector3 Position;
+
+// 현재 모듈에서 정의된 녀석
+semantic Vector2 Position;
+-> Position semantic 을 쓰는 녀석들은 다 Vector2 로 대동 단결
+```
+
+```
+semantic Quaternion Rotation;
+
+type Transform = Transform + {
+    Rotation;
+}
+
+-> Transform 을 쓰는 녀석은 Rotation 이 다 포함됨.
+```
+
+```
+type Transform = Transform - {
+    Position;
+}
+
+-> Transform 을 쓰는 녀석에 Position 이 다 빠짐.
+```
+
 * reactive ?
 
 ```c
