@@ -1,1 +1,63 @@
-여러가지 제안 페이지 
+`키워드, 블록 미정`
+
+* class 없이 struct 존재 - method 는 없이 별도의 순수 함수로만 처리
+```c
+type Transform
+{
+    Position: Position;
+}
+
+Translate(t, Vector3(0,0,0))
+```
+
+> Immutable 을 넣고 싶은데, 고민이 필요하다
+
+
+* property 에 별도로 semantic 추가 가능
+```c
+semantic Vector3 Position;
+
+type Transform 
+{
+    position: Position;
+}
+```
+> 긍데 이거 뭐 이렇게 하면 프로퍼티 이름과 semantic 이 둘다 있는게 의미가 있나 싶기도 함
+```c
+semantic Vector3 Position;
+
+type Transform 
+{
+    Position;
+
+    int dummy;
+}
+```
+> 이런 식이 나으려나
+
+* mixin - 여러 struct 를 모아서 하나의 타입으루다....
+
+```c
+semantic Vector3 Position;
+
+type Tranform
+{
+    position: Position;
+}
+
+type Rigidbody
+{
+    position: Position;
+}
+
+type BaseModel = Transform + Rigidbody;
+
+-> Semantic 에 의해 BaseModel 은 Vector3 Position 을 하나 갖는 타입이 됨.
+-> Transform 의 기능이나 Rigidbody 둘다 사용 가능
+```
+
+* reactive ?
+
+```c
+(model.Position + Vector3(0,1,0)) -> nameTag.Position
+```
