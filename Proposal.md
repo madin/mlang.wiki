@@ -1,5 +1,37 @@
 `키워드, 블록 미정`
 
+* 주석
+
+```
+// comment
+/* comment */
+```
+
+* 상수
+```
+const _name_:_type_ = _initializer_
+```
+> byte, char(unicode), integer(64bit), number, string, boolean
+> 상수에 unit 을 넣었으면 좋겠다. m, cm, mm, kg, s(sec), min
+
+* 변수 선언
+```
+var _name_:_type_
+```
+
+* 조건
+```
+() => if {} {}
+```
+
+* 반복
+```
+for(0,100) => stdout
+for(0,100) => value * 2 => stdout
+for(0,100) => (x) { return x * 2 } => stdout
+[0, 1, 2, 3, 4, 5] => sum => stdout
+```
+
 * class 없이 struct 존재 - method 는 없이 별도의 순수 함수로만 처리
 ```c
 type Transform
