@@ -21,7 +21,12 @@ var _name_:_type_
 
 * 조건
 ```
-() => if {} {}
+if _exprs_ then statements else statements end
+
+() => if {} => stdout
+() => not if {} => stdout
+() => if not {} => stdout
+
 ```
 
 * 반복
